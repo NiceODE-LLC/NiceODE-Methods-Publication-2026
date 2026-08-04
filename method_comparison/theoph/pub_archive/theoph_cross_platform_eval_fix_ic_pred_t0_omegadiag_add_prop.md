@@ -1,0 +1,5 @@
+|                                  |   NiceODE-JAX FOCEi OBJF (Estimate Eta) |   NiceODE-JAX FOCEi OBJF (Pre-Estimated Eta) |   nlmixr2-R (Estimate Eta) |   nlmixr2-R (Pre-Estimated Eta) |
+|:---------------------------------|----------------------------------------:|---------------------------------------------:|---------------------------:|--------------------------------:|
+| NiceODE-JAX Optimum Stopped Grad |                                 105.375 |                                      105.375 |                    105.371 |                         105.371 |
+| NiceODE-JAX Optimum Full Grad    |                                 104.45  |                                      104.45  |                    104.447 |                         104.447 |
+| nlmixr2-R Optimum                |                                 104.326 |                                      104.326 |                    104.323 |                         104.323 |
