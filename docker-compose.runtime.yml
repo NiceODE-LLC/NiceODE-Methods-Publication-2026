@@ -10,7 +10,7 @@ networks:
 services:
   db:
     image: postgres:15
-    container_name: pk_analysis_mlflow_db
+    container_name: pk_analysis_mlflow_db_PUB
     volumes:
       - postgres_data:/var/lib/postgresql/data
     env_file:
@@ -26,8 +26,8 @@ services:
       retries: 5
 
   mlflow-server:
-    image: ${MLFLOW_IMAGE_TAG:-kelleyjbrady/mlflow-postgres:latest}
-    container_name: pk_analysis_mlflow_server
+    image: ${MLFLOW_IMAGE_TAG}
+    container_name: pk_analysis_mlflow_server_PUB
     depends_on:
       db:
         condition: service_healthy
@@ -70,8 +70,8 @@ services:
   #     - pk-net
 
   tensorboard:
-    image: ${TENSORBOARD_IMAGE_TAG:-not-used/tensorboard:latest}
-    container_name: pk_analysis_tensorboard
+    image: ${TENSORBOARD_IMAGE_TAG}
+    container_name: pk_analysis_tensorboard_PUB
     ports:
       - "127.0.0.1:${TENSORBOARD_HOST_PORT:-8791}:8791"   # For XProf UI
       - "127.0.0.1:${TENSORBOARD_GRPC_PORT:-50051}:50051" # gRPC port
@@ -85,8 +85,8 @@ services:
       - pk-net
 
   dev:
-    image: ${DEV_IMAGE_TAG:-kelleyjbrady/cuda-py:latest}
-    container_name: pk_analysis_dev_env
+    image: ${DEV_IMAGE_TAG}
+    container_name: pk_analysis_dev_env_PUB
     depends_on:
       - mlflow-server
       #- gemma-llm
