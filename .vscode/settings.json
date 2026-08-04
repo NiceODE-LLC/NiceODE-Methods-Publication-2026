@@ -1,0 +1,7 @@
+{
+   // "python-envs.defaultEnvManager": "ms-python.python:system",
+   // "python-envs.defaultPackageManager": "ms-python.python:pip",
+    "files.eol": "\n",
+    "python-envs.defaultEnvManager": "ms-python.python:poetry",
+    "python-envs.defaultPackageManager": "ms-python.python:poetry"
+}

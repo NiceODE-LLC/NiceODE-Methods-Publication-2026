@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    // Git & Version Control UI
+    "eamodio.gitlens",
+    "mhutchie.git-graph",
+    "donjayamanne.githistory",
+    
+    // AI & Assistance
+    "google.geminicodeassist",
+    
+    // Visuals & Workflow Preferences
+    "vscode-icons-team.vscode-icons",
+    "ms-azuretools.vscode-docker",
+    "ms-toolsai.datawrangler",
+    "KevinRose.vsc-python-indent",
+    "njpwerner.autodocstring"
+  ]
+}
