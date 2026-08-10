@@ -221,14 +221,14 @@ def compare_framework_preds_3panel(py_df, r_dfs:list, x='IPRED', y='IWRES', eval
         
         # Remove redundant y-axis labels from panels B and C
         
-        
+        plt.rcParams['svg.hashsalt'] = 'niceode_reproducibility'
         plt.tight_layout()
         write_name = f'jax_nlmixr2_3panel_diagnostics_{eval_name}_{x}v{y}.svg'
         if write_path_prefix is None:
             write_path = write_name
         else:
             write_path = os.path.join(write_path_prefix, write_name) 
-        plt.savefig(write_path, format="svg", dpi=1200, bbox_inches='tight')
+        plt.savefig(write_path, format="svg", dpi=1200, bbox_inches='tight', metadata={'Date': None})
         plt.show()
         
 
@@ -349,11 +349,12 @@ def compare_dv_vs_preds_3panel(py_df, r_df:list, eval_name='eval', write_path_pr
         blue_label = blue_label.replace(" ", "_").lower()
         orange_label = orange_label.replace(" ", "_").lower()
         write_name = f'jax_nlmixr2_3panel_gof_{eval_name}_{blue_label}_{orange_label}.svg'
+        plt.rcParams['svg.hashsalt'] = 'niceode_reproducibility'
         if write_path_prefix is None:
             write_path = write_name
         else:
             write_path = os.path.join(write_path_prefix, write_name) 
-        plt.savefig(write_path, format = 'svg', dpi=1200, bbox_inches='tight')
+        plt.savefig(write_path, format = 'svg', dpi=1200, bbox_inches='tight', metadata={'Date': None})
         plt.show()
         
 #import re
@@ -505,7 +506,8 @@ def compare_dv_vs_preds_3panel_greyscale(py_df, r_df: list, eval_name='eval', wr
             write_path = write_name
         else:
             write_path = os.path.join(write_path_prefix, write_name) 
-        plt.savefig(write_path, format="svg", dpi=1200, bbox_inches='tight')
+        plt.rcParams['svg.hashsalt'] = 'niceode_reproducibility'
+        plt.savefig(write_path, format="svg", dpi=1200, bbox_inches='tight', metadata={'Date': None})
         plt.show()
         
 def write_csv_if_not_exists(df, write_path, force_overwrite = False):
