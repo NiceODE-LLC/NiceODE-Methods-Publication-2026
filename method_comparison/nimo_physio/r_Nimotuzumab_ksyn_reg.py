@@ -43,16 +43,25 @@ from niceode.jax_utils import FOCEi_Laplace_approx_neg2ll_loss_jax_iftINNER
 import jax.numpy as jnp
 import jax
 
+load_data_from_R = False
 # %%
+
 ro.r("""
     library(dplyr)
     library(nlmixr2)
-    
-    nimo_occ1 <- nimoData[nimoData$OCC == 1 & (nimoData$TIME != 0 | nimoData$EVID != 0), ]
     """)
-with localconverter(ro.default_converter + pandas2ri.converter):
-    nimo_r_base = ro.conversion.rpy2py(ro.r("nimoData"))
-    nimo_r_occ1 = ro.conversion.rpy2py(ro.r("nimo_occ1"))
+if load_data_from_R:
+    ro.r("""
+        nimo_occ1 <- nimoData[nimoData$OCC == 1 & (nimoData$TIME != 0 | nimoData$EVID != 0), ]
+        """)
+
+    with localconverter(ro.default_converter + pandas2ri.converter):
+        nimo_r_base = ro.conversion.rpy2py(ro.r("nimoData"))
+        nimo_r_occ1 = ro.conversion.rpy2py(ro.r("nimo_occ1"))
+else:
+    nimo_r_base = None
+    nimo_r_occ1 = None
+
 nimo_r_base_path = [
     (
         "/workspaces/PK-Analysis/method_comparison/nimo_physio/pub_archive/nimo_r_base.jb",
@@ -63,16 +72,15 @@ nimo_r_base_path = [
         nimo_r_occ1,
     ),
 ]
-for _path, _df in nimo_r_base_path:
-    if not os.path.exists(_path):
-        with open(_path, "wb") as f:
-            jb.dump(_df, f)
 
-# %%
-load_r_data = True
-if load_r_data:
+if load_data_from_R:
+    for _path, _df in nimo_r_base_path:
+        if not os.path.exists(_path):
+            with open(_path, "wb") as f:
+                jb.dump(_df, f)
     nimo_occ1 = nimo_r_occ1.copy()
     nimo_base = nimo_r_base.copy()
+
 else:
     with open(nimo_r_base_path[1][0], "rb") as f:
         nimo_occ1 = jb.load(f)
@@ -91,12 +99,7 @@ eval_options = [
     "biological_ic_yes_prior",
 ]
 
-eval_name = eval_options[1]
-
-if eval_name == eval_options[0]:
-    v2_init = 44
-else:
-    v2_init = 5
+v2_init = 5
 
 nlmixr2_method = "FOCEi"
 r_str_setup = f"""
@@ -301,11 +304,9 @@ def objective_regularization_func(
 # %%
 
 
-eval_name = eval_options[2]
-if eval_name == eval_options[2]:
-    prior_func = objective_regularization_func
-else:
-    prior_func = None
+eval_name = "biological_ic_yes_prior"
+
+prior_func = objective_regularization_func
 
 
 _ = ["cl", "v1", "Q", "v2", "kss", "kint", "ksyn", "kdeg"]
@@ -985,15 +986,19 @@ from eval_utils import (
 )
 
 write_csv_if_not_exists(
-    pub_table, f"pub_archive/nimo_{eval_name}_param_summary_log.csv"
+    pub_table,
+    f"pub_archive/nimo_{eval_name}_param_summary_log.csv",
+    force_overwrite=True,
 )
 write_md_if_not_exists(
     pub_table[~pub_table.eq("-").all(axis=1)].iloc[:, 2:],
     f"pub_archive/nimo_{eval_name}_param_summary_log.md",
+    force_overwrite=True,
 )
 write_tex_if_not_exists(
     pub_table[~pub_table.eq("-").all(axis=1)].iloc[:, 2:],
     f"pub_archive/nimo_{eval_name}_param_summary_log.tex",
+    force_overwrite=True,
 )
 
 # %%
@@ -1125,15 +1130,19 @@ cross_platform_optima_res.iloc[3, 3] = test_occ1_r_focei_objf(
 # %%
 cross_platform_optima_res = cross_platform_optima_res.round(4).copy()
 write_csv_if_not_exists(
-    cross_platform_optima_res, f"pub_archive/nimo_cross_platform_eval_{eval_name}.csv"
+    cross_platform_optima_res,
+    f"pub_archive/nimo_cross_platform_eval_{eval_name}.csv",
+    force_overwrite=True,
 )
 write_md_if_not_exists(
     cross_platform_optima_res.iloc[:-2, :],
     f"pub_archive/nimo_cross_platform_eval_{eval_name}.md",
+    force_overwrite=True,
 )
 write_tex_if_not_exists(
     cross_platform_optima_res.iloc[:-2, :],
     f"pub_archive/nimo_cross_platform_eval_{eval_name}.tex",
+    force_overwrite=True,
 )
 
 
