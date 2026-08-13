@@ -1,0 +1,15 @@
+\begin{tabular}{lllrrlll}
+\toprule
+ & Residual Type & Metric & NiceODE-Jax & nlmixr2-R & Effect Size (Jax vs R) & Statistical Test & p-value \\
+\midrule
+0 & CRES & Mean Absolute Error (MAE) & 0.762000 & 0.974400 & Diff: -0.2124 & Wilcoxon Signed-Rank (Paired) & 0.3563 \\
+1 & CRES & Root Mean Square (RMS) & 0.951500 & 1.271000 & Diff: -0.3195 & -- & -- \\
+2 & CRES & Variance & 0.895700 & 1.434100 & Ratio: 0.6245 & Pitman-Morgan Paired Variance & 0.0017 \\
+0 & CWRES & Mean Absolute Error (MAE) & 0.779700 & 1.013600 & Diff: -0.2338 & Wilcoxon Signed-Rank (Paired) & 0.0026 \\
+1 & CWRES & Root Mean Square (RMS) & 0.968500 & 1.168400 & Diff: -0.2 & -- & -- \\
+2 & CWRES & Variance (Ideal = 1.0) & 0.951300 & 1.337200 & Ratio: 0.7114 & Pitman-Morgan Paired Variance & 0.0884 \\
+0 & IWRES & Mean Absolute Error (MAE) & 0.676300 & 0.667700 & Diff: 0.0087 & Wilcoxon Signed-Rank (Paired) & 0.0197 \\
+1 & IWRES & Root Mean Square (RMS) & 0.848400 & 0.839400 & Diff: 0.0089 & -- & -- \\
+2 & IWRES & Variance (Ideal = 1.0) & 0.729900 & 0.712200 & Ratio: 1.0249 & Pitman-Morgan Paired Variance & 0.811 \\
+\bottomrule
+\end{tabular}

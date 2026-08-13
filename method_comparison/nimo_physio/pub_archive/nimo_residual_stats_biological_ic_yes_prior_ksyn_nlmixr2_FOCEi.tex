@@ -2,14 +2,14 @@
 \toprule
  & Residual Type & Metric & NiceODE-Jax & nlmixr2-R & Effect Size (Jax vs R) & Statistical Test & p-value \\
 \midrule
-0 & CRES & Mean Absolute Error (MAE) & 0.726400 & 0.974400 & Diff: -0.248 & Wilcoxon Signed-Rank & 0.0345 \\
+0 & CRES & Mean Absolute Error (MAE) & 0.726400 & 0.974400 & Diff: -0.248 & Wilcoxon Signed-Rank (Paired) & 0.0345 \\
 1 & CRES & Root Mean Square (RMS) & 0.878400 & 1.271000 & Diff: -0.3925 & -- & -- \\
-2 & CRES & Variance & 0.662400 & 1.434100 & Ratio: 0.4619 & Levene Equality of Variance & 0.0143 \\
-0 & CWRES & Mean Absolute Error (MAE) & 0.905500 & 1.013600 & Diff: -0.1081 & Wilcoxon Signed-Rank & 0.2891 \\
+2 & CRES & Variance & 0.662400 & 1.434100 & Ratio: 0.4619 & Pitman-Morgan Paired Variance & 7.4057e-15 \\
+0 & CWRES & Mean Absolute Error (MAE) & 0.905500 & 1.013600 & Diff: -0.1081 & Wilcoxon Signed-Rank (Paired) & 0.2891 \\
 1 & CWRES & Root Mean Square (RMS) & 1.094300 & 1.168400 & Diff: -0.0741 & -- & -- \\
-2 & CWRES & Variance (Ideal = 1.0) & 0.984400 & 1.337200 & Ratio: 0.7362 & Levene Equality of Variance & 0.2667 \\
-0 & IWRES & Mean Absolute Error (MAE) & 0.775900 & 0.667700 & Diff: 0.1083 & Wilcoxon Signed-Rank & 0.0932 \\
+2 & CWRES & Variance (Ideal = 1.0) & 0.984400 & 1.337200 & Ratio: 0.7362 & Pitman-Morgan Paired Variance & 0.0012 \\
+0 & IWRES & Mean Absolute Error (MAE) & 0.775900 & 0.667700 & Diff: 0.1083 & Wilcoxon Signed-Rank (Paired) & 0.0932 \\
 1 & IWRES & Root Mean Square (RMS) & 0.955300 & 0.839400 & Diff: 0.1159 & -- & -- \\
-2 & IWRES & Variance (Ideal = 1.0) & 0.721100 & 0.712200 & Ratio: 1.0125 & Levene Equality of Variance & 0.4807 \\
+2 & IWRES & Variance (Ideal = 1.0) & 0.721100 & 0.712200 & Ratio: 1.0125 & Pitman-Morgan Paired Variance & 0.9501 \\
 \bottomrule
 \end{tabular}

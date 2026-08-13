@@ -11,6 +11,33 @@ import textwrap
 from matplotlib.lines import Line2D
 import os
 
+def pitman_morgan_test(x, y):
+    """
+    Performs the Pitman-Morgan test for the equality of variances in paired samples.
+    
+    Args:
+        x (array-like): First set of paired observations.
+        y (array-like): Second set of paired observations.
+        
+    Returns:
+        tuple: (Pearson correlation coefficient r, p-value)
+    """
+    x = np.asarray(x)
+    y = np.asarray(y)
+    
+    if len(x) != len(y):
+        raise ValueError("Paired arrays must be of exactly the same length.")
+        
+    u = x + y
+    v = x - y
+    
+    # Protect against flat lines crashing the Pearson correlation
+    if np.var(u) == 0 or np.var(v) == 0:
+        return np.nan, np.nan
+        
+    r, p_value = stats.pearsonr(u, v)
+    return r, p_value
+
 def compare_residual_statistics(py_df, r_df, res_type='IWRES'):
     """
     Calculates and compares standard residual statistics and statistical tests 
@@ -60,7 +87,8 @@ def compare_residual_statistics(py_df, r_df, res_type='IWRES'):
     except ValueError:
         wilcoxon_p = np.nan
         
-    levene_stat, levene_p = stats.levene(res_jax, res_r)
+    # Pitman-Morgan test (Paired variances)
+    pm_stat, pm_p = pitman_morgan_test(res_jax, res_r)
     
     # Format p-values
     def fmt_p(p):
@@ -98,14 +126,14 @@ def compare_residual_statistics(py_df, r_df, res_type='IWRES'):
             f"Ratio: {np.round(var_jax / var_r, 4)}"
         ],
         'Statistical Test': [
-            'Wilcoxon Signed-Rank',
+            'Wilcoxon Signed-Rank (Paired)',
             '--', # RMS doesn't strictly need a paired test here, MAE covers the accuracy shift
-            'Levene Equality of Variance'
+            'Pitman-Morgan Paired Variance'
         ],
         'p-value': [
             fmt_p(wilcoxon_p),
             '--',
-            fmt_p(levene_p)
+            fmt_p(pm_p)
         ]
     }
     
