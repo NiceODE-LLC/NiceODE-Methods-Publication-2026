@@ -1294,6 +1294,14 @@ compare_dv_vs_preds_3panel(
     eval_name=eval_name,
     write_path_prefix="pub_archive",
 )
+
+compare_dv_vs_preds_3panel(
+    py_df=plot_df_noreg,
+    r_df=r_plot_df_saem,
+    eval_name=eval_name,
+    write_path_prefix="pub_archive",
+)
+
 compare_dv_vs_preds_3panel(
     py_df=plot_df,
     r_df=r_plot_df_full_saem,
@@ -1337,6 +1345,20 @@ df_cwres_stats = compare_residual_statistics(plot_df, r_df=r_plot_df, res_type="
 df_iwres_stats = compare_residual_statistics(plot_df, r_df=r_plot_df, res_type="IWRES")
 
 res_stats = pd.concat([df_cres_stats, df_cwres_stats, df_iwres_stats])
-write_csv_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}.csv")
-write_tex_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}.tex")
-write_md_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}.md")
+write_csv_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}.csv", force_overwrite = True)
+write_tex_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}.tex", force_overwrite = True)
+write_md_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}.md", force_overwrite = True)
+
+
+#%% compute unregularized stats
+
+# Example Execution for all three metrics:
+df_cres_stats = compare_residual_statistics(plot_df_noreg, r_df=r_plot_df, res_type="CRES")
+df_cwres_stats = compare_residual_statistics(plot_df_noreg, r_df=r_plot_df, res_type="CWRES")
+df_iwres_stats = compare_residual_statistics(plot_df_noreg, r_df=r_plot_df, res_type="IWRES")
+
+res_stats = pd.concat([df_cres_stats, df_cwres_stats, df_iwres_stats])
+write_csv_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}_unregularized.csv", force_overwrite = True)
+write_tex_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}_unregularized.tex", force_overwrite = True)
+write_md_if_not_exists(res_stats, f"pub_archive/nimo_residual_stats_{eval_name}_unregularized.md", force_overwrite = True)
+# %%
