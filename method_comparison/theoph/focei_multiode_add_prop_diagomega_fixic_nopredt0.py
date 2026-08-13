@@ -57,23 +57,20 @@ from rpy2.robjects.conversion import localconverter
 sys.path.append("/workspaces/PK-Analysis/method_comparison")
 
 # %%
-
+load_data_from_R = False
 ro.r("""
     library(dplyr)
     library(nlmixr2)   
     """)
-with localconverter(ro.default_converter + pandas2ri.converter):
-    theo_r_base = ro.conversion.rpy2py(ro.r("theo_sd"))
 theo_r_base_path = (
-    "/workspaces/PK-Analysis/method_comparison/theoph/pub_archive/theo_r_base.jb"
-)
-if not os.path.exists(theo_r_base_path):
-    with open(theo_r_base_path, "wb") as f:
-        jb.dump(theo_r_base, f)
-
-# %%
-load_r_data = True
-if load_r_data:
+        "/workspaces/PK-Analysis/method_comparison/theoph/pub_archive/theo_r_base.jb"
+    )
+if load_data_from_R:
+    with localconverter(ro.default_converter + pandas2ri.converter):
+        theo_r_base = ro.conversion.rpy2py(ro.r("theo_sd"))
+    if not os.path.exists(theo_r_base_path):
+        with open(theo_r_base_path, "wb") as f:
+            jb.dump(theo_r_base, f)
     df = theo_r_base.copy()
 else:
     with open(theo_r_base_path, "rb") as f:
@@ -88,26 +85,6 @@ df["AMT"] = df["AMT"].ffill()
 df = df.loc[df["EVID"] == 0, :].copy()
 df["within_subj_dose_occ".upper()] = 0
 # %%
-create_second_ode = False
-if create_second_ode:
-    df_tmp = df.loc[df["ID"].astype(float) % 2 == 0, :].copy()
-
-    generate_new_pertubation = False
-    if generate_new_pertubation:
-        noise_pertubation = np.random.randn(len(df_tmp))
-        jb.dump(
-            noise_pertubation, "/workspaces/PK-Analysis/debug/_pertubation_array.jb"
-        )
-    else:
-        noise_pertubation = jb.load(
-            "/workspaces/PK-Analysis/debug/_pertubation_array.jb"
-        )
-    percent_pertubation = 1 + (
-        (noise_pertubation / np.abs(noise_pertubation).max()) * 0.1
-    )
-    df_tmp["DV_alt"] = df_tmp["DV"] * percent_pertubation
-    df_tmp["DV"] = np.nan
-    df = pd.concat([df, df_tmp], ignore_index=True).sort_values(by=["ID", "TIME"])
 
 split_ds_mod2 = True
 if split_ds_mod2:
@@ -119,64 +96,39 @@ if split_ds_mod2:
         by=["ID", "TIME"]
     )
 
-force_ic_zero = True
-if force_ic_zero:
-    df["IC_0"] = 0.0
-# %%
-exclude_t0_from_solve = True
-if exclude_t0_from_solve:
-    df.loc[df["TIME"] != 0.0, "solve_ode_at_time"] = True
-    df.loc[df["TIME"] == 0.0, "solve_ode_at_time"] = False
 
-eval_options = [
-    "fix_ic_pred_t0_omegafull_add_prop",
-    "fix_ic_NOpred_t0_omegadiag_add_prop",
-    "fix_ic_pred_t0_omegadiag_add_prop",
-    "true_ic_pred_t0_omegadiag_add_prop",
-    "true_ic_NOpred_t0_omegadiag_add_prop",
-]
-eval_name = eval_options[2]
+df["IC_0"] = 0.0
+
+
+eval_name = "fix_ic_pred_t0_omegadiag_add_prop"
 print(eval_name)
-true_ic_options = eval_options[:3]
-pred_t0_options = [eval_options[0], eval_options[2], eval_options[3]]
-if eval_name in true_ic_options:
-    ode_t0_cols = [
-        [
-            "IC_0",
-            "AMT",
-        ],
-        ["IC_0", "AMT"],
-    ]
-else:
-    ode_t0_cols = [
-        [
-            "DV",
-            "AMT",
-        ],
-        ["DV_alt", "AMT"],
-    ]
 
-if eval_name in pred_t0_options:
-    solve_ode_at_time_col = None
-else:
-    solve_ode_at_time_col = "solve_ode_at_time"
+
+ode_t0_cols = [
+    [
+        "IC_0",
+        "AMT",
+    ],
+    ["IC_0", "AMT"],
+]
+
+
+solve_ode_at_time_col = None
+
 print(eval_name)
 # %%
 me_mod_focei_omegadiag = CompartmentalModel(
     model_name=eval_name,
-    # fix ic at 0
+
     ode_t0_cols=ode_t0_cols,
-    # true IC
-    # ode_t0_cols=[[ 'DV', 'AMT',], ['DV_alt', 'AMT']],
+
     conc_at_time_col="DV",
     dep_var_cols=["DV", "DV_alt"],
     dep_var_cols_src=["DV", "DV"],
     dep_var_cols_ode_output_idx=[0, 0],
     subject_id_col="ID",
     time_col="TIME",
-    # pred t0
-    # solve_ode_at_time_col=None,
-    # do not pred t0
+
     solve_ode_at_time_col=solve_ode_at_time_col,
     population_coeff=[
         PopulationCoeffcient(
@@ -341,41 +293,41 @@ if test_r_vs_jax_optima:
 
 # %%
 
-if eval_name == eval_options[2]:
-    r_str = """
-  library(nlmixr2)
 
-  theo_df <- theo_from_py
+r_str = """
+library(nlmixr2)
 
-  one.cmt <- function() {
-    ini({
-      ## Typical Values (THETA)
-      tka <- 0.45 # Log Ka
-      tcl <- log(c(0, 2.7, 100)) # Log Cl
-      tv <- 3.45; label("log V")
-      
-      eta.ka ~ 0.6
-      eta.cl ~ 0.3
-      eta.v ~ 0.1
-      
-      add.sd <- 0.7
-      prop.err <- 0.5
-    })
-    model({
-      ka <- exp(tka + eta.ka)
-      cl <- exp(tcl + eta.cl)
-      v <- exp(tv + eta.v)
-      
-      linCmt() ~ add(add.sd) + prop(prop.err)
-    })
-  }
+theo_df <- theo_from_py
 
-  fit <- nlmixr(one.cmt, theo_df, est="focei",
-                    control=foceiControl(interaction=TRUE, print=1))
-  print(fit)
-  """
+one.cmt <- function() {
+ini({
+    ## Typical Values (THETA)
+    tka <- 0.45 # Log Ka
+    tcl <- log(c(0, 2.7, 100)) # Log Cl
+    tv <- 3.45; label("log V")
+    
+    eta.ka ~ 0.6
+    eta.cl ~ 0.3
+    eta.v ~ 0.1
+    
+    add.sd <- 0.7
+    prop.err <- 0.5
+})
+model({
+    ka <- exp(tka + eta.ka)
+    cl <- exp(tcl + eta.cl)
+    v <- exp(tv + eta.v)
+    
+    linCmt() ~ add(add.sd) + prop(prop.err)
+})
+}
 
-    ro.r(r_str)
+fit <- nlmixr(one.cmt, theo_df, est="focei",
+                control=foceiControl(interaction=TRUE, print=1))
+print(fit)
+"""
+
+ro.r(r_str)
 
 # %%
 
@@ -659,13 +611,16 @@ from eval_utils import (
 )
 
 write_csv_if_not_exists(
-    pub_table, f"pub_archive/theoph_{eval_name}_param_summary_log.csv"
+    pub_table, f"pub_archive/theoph_{eval_name}_param_summary_log.csv", 
+    force_overwrite = True
 )
 write_md_if_not_exists(
-    pub_table, f"pub_archive/theoph_{eval_name}_param_summary_log.md"
+    pub_table, f"pub_archive/theoph_{eval_name}_param_summary_log.md", 
+    force_overwrite = True
 )
 write_tex_if_not_exists(
-    pub_table, f"pub_archive/theoph_{eval_name}_param_summary_log.tex"
+    pub_table, f"pub_archive/theoph_{eval_name}_param_summary_log.tex", 
+    force_overwrite = True
 )
 # %%
 # import numpy as np
@@ -993,13 +948,16 @@ cross_platform_optima_res = cross_platform_optima_res.round(4).copy()
 
 # %%
 write_csv_if_not_exists(
-    cross_platform_optima_res, f"pub_archive/theoph_cross_platform_eval_{eval_name}.csv"
+    cross_platform_optima_res, f"pub_archive/theoph_cross_platform_eval_{eval_name}.csv", 
+    force_overwrite = True
 )
 write_md_if_not_exists(
-    cross_platform_optima_res, f"pub_archive/theoph_cross_platform_eval_{eval_name}.md"
+    cross_platform_optima_res, f"pub_archive/theoph_cross_platform_eval_{eval_name}.md", 
+    force_overwrite = True
 )
 write_tex_if_not_exists(
-    cross_platform_optima_res, f"pub_archive/theoph_cross_platform_eval_{eval_name}.tex"
+    cross_platform_optima_res, f"pub_archive/theoph_cross_platform_eval_{eval_name}.tex", 
+    force_overwrite = True
 )
 # %%
 
@@ -1180,7 +1138,10 @@ df_iwres_stats = compare_residual_statistics(
 )
 
 res_stats = pd.concat([df_cres_stats, df_cwres_stats, df_iwres_stats])
-write_csv_if_not_exists(res_stats, "pub_archive/theoph_residual_stats.csv")
-write_md_if_not_exists(res_stats, "pub_archive/theoph_residual_stats.md")
-write_tex_if_not_exists(res_stats, "pub_archive/theoph_residual_stats.tex")
+write_csv_if_not_exists(res_stats, "pub_archive/theoph_residual_stats.csv", 
+    force_overwrite = True)
+write_md_if_not_exists(res_stats, "pub_archive/theoph_residual_stats.md", 
+    force_overwrite = True)
+write_tex_if_not_exists(res_stats, "pub_archive/theoph_residual_stats.tex", 
+    force_overwrite = True)
 # %%
