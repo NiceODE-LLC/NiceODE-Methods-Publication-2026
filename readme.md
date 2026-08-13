@@ -23,8 +23,8 @@ The underlying Docker image is pre-built and hosted on the GitHub Container Regi
 
 **Step 1: Clone the repository**
 ```bash
-git clone [https://github.com/](https://github.com/)[NiceODE-LLC]/[NiceODE-Methods-Publication-2026].git
-cd [NiceODE-Methods-Publication-2026]
+git clone https://github.com/NiceODE-LLC/NiceODE-Methods-Publication-2026.git
+cd NiceODE-Methods-Publication-2026
 ```
 
 **Step 2: Configure Environment Variables**
