@@ -3,7 +3,7 @@
 This repository contains the complete codebase, data subsets, and exact computational environment required to reproduce the results, figures, and tables presented in the manuscript: **Exact FOCE-I Optimization on Stiff Manifolds via Differentiable Programming in JAX** ([Publication Link / DOI](#)).
 
 ⚠️ **Notice on Scope and Ongoing Development**
-This repository serves as a static snapshot intended *strictly* for reproducing the manuscript's findings. While the methodologies and mathematical architectures (e.g., the Bi-Level IFT Bridge, FOCE-I stabilization) will remain reproducible here, the core software is under active development. For the most up-to-date features, API improvements, and ongoing development, please visit the main project repository at: [Link to Main Project Repo].
+This repository serves as a static snapshot intended *strictly* for reproducing the manuscript's findings. While the methodologies and mathematical architectures (e.g., the Bi-Level IFT Bridge, FOCE-I stabilization) will remain reproducible here, the core software is under active development. For the most up-to-date features, API improvements, and ongoing development, please visit the main project repository at: [Link to Main Project Repo](coming soon).
 
 ---
 
@@ -50,7 +50,7 @@ The primary evaluation scripts for the Theophylline and Nimotuzumab datasets are
 
 ### Option A: Interactive Execution (Recommended)
 1. Open either evaluation script (e.g., `method_comparison/theoph/focei_multiode_add_prop_diagomega_fixic_nopredt0.py`) in VS Code.
-2. Click the **Run Cell** inline button above any `#%%` block, or press `Shift+Enter`.
+2. Click the **Run Below** inline button above the first cell.
 3. **Select the Kernel:** The first time you execute a cell, VS Code will prompt you to select a Python environment. You must select the isolated virtual environment automatically provisioned by the container. It will be named following the pattern `niceode-[hash]-py3.13` (e.g., `niceode-a1b2c3d4-py3.13`).
 
 ### Option B: Command-Line Execution
@@ -147,13 +147,13 @@ To guarantee long-term computational reproducibility and insulate the execution 
 The execution scripts dynamically pull these localized, static `.jb` files directly from their respective `pub_archive/` directories rather than relying on active R-to-Python memory transfers via upstream dependencies.
 
 ## 6. Citation
-If you utilize this methodology, architecture, or codebase in your own work, please cite the primary manuscript:
+If you utilize this methodology, architecture, or codebase in your own work, please review **License and Commercial Use** and cite the primary manuscript:
 ```bibtex
 @article{brady2026differentiable,
-  title={Manuscript Title},
-  author={Brady, Kelley Joseph and [Co-authors]},
-  journal={Journal Name},
-  year={2026},
+  title={Exact FOCE-I Optimization on Stiff Manifolds via Differentiable Programming in JAX},
+  author={Brady, Kelley Joseph},
+  journal={Placeholder},
+  year={Placeholder},
   url={[https://doi.org/](https://doi.org/)...}
 }
 ```
