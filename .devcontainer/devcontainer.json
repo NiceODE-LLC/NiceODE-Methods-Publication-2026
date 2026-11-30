@@ -1,5 +1,5 @@
 {
-  "name": "NiceODE Methods Publication Release 2026",
+  "name": "PK Analysis Dev Environment w/ MLflow",
   "dockerComposeFile": [
       "../docker-compose.runtime.yml",
      // "../docker-compose.dev.yml" uncomment if working with local gemma 3

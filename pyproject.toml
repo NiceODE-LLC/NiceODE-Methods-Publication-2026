@@ -29,7 +29,7 @@ matplotlib = "^3.10"
 seaborn = "^0.13"
 #ruff = "^0.11"
 dash = "^3.0.1"
-icomo = { version = "*", extras = ["opt"] }
+icomo = { version = "1.0.3", extras = ["opt"] }
 joblib = "^1.4"
 scikit-learn = "^1.6"
 numba = "^0.61"
@@ -47,15 +47,43 @@ optax = "^0.2.5"
 jaxopt = "^0.8.5"
 finitediffx = "^0.1.0"
 sympy = "^1.14.0"
-pymc-extras = {git = "https://github.com/pymc-devs/pymc-extras"}
+pymc-extras = {git = "https://github.com/pymc-devs/pymc-extras", rev = "32a42b4eed8fe64612442579de4a085ec780bbce"}
 bokeh = "^3.8.0"
 optimistix = "^0.0.11"
 graphviz = "^0.21"
 tensorflow-cpu = "^2.21.0"
 tabulate = "^0.10.0"
+typing-extensions = "^4.16.0"
+torch = "*"
+transformers = "*"
+peft = "*"
+rdkit = "*"
 
+[tool.poetry.group.docs]
+optional = true
 
+[tool.poetry.group.docs.dependencies]
+mkdocs = "^1.6.0"
+mkdocs-material = "^9.5.0"
+mkdocstrings = {extras = ["python"], version = "^0.25.0"}
+griffe = "^1.0.0"
+pymdown-extensions = "^10.8.0"
 
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.1.1,<10.0.0)",
+    "psycopg2-binary (>=2.9.13,<3.0.0)"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "mlflow_name(name): specify custom MLflow subdirectory for test isolation",
+    "quick: fast core regression subset for routine verification",
+    "extended: extended objective and IVP solver configuration regression matrix",
+    "slow: long-running E2E verification (e.g. TrueLaplace/IFT solves and multi-seed robustness sweeps)",
+]
