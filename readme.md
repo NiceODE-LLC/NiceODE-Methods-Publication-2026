@@ -149,12 +149,17 @@ The execution scripts dynamically pull these localized, static `.jb` files direc
 ## 6. Citation
 If you utilize this methodology, architecture, or codebase in your own work, please review **License and Commercial Use** and cite the primary manuscript:
 ```bibtex
-@article{brady2026differentiable,
-  title={Exact FOCE-I Optimization on Stiff Manifolds via Differentiable Programming in JAX},
-  author={Brady, Kelley Joseph},
-  journal={J Pharmacokinet Pharmacodyn},
-  year={2026},
-  url={[https://doi.org/10.1007/s10928-026-10068-1](https://doi.org/10.1007/s10928-026-10068-1)...}
+@article{Brady2026,
+  author  = {Brady, Kelley Joseph},
+  title   = {Exact {FOCE-I} optimization on stiff manifolds via differentiable programming in {JAX}},
+  journal = {Journal of Pharmacokinetics and Pharmacodynamics},
+  year    = {2026},
+  volume  = {53},
+  number  = {6},
+  pages   = {63},
+  issn    = {1573-8744},
+  doi     = {10.1007/s10928-026-10068-1},
+  url     = {https://doi.org/10.1007/s10928-026-10068-1}
 }
 ```
 
