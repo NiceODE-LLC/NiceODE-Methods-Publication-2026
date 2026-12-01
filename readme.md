@@ -1,6 +1,6 @@
 # Exact FOCE-I Optimization on Stiff Manifolds via Differentiable Programming in JAX - Reproduction Repository
 
-This repository contains the complete codebase, data subsets, and exact computational environment required to reproduce the results, figures, and tables presented in the manuscript: **Exact FOCE-I Optimization on Stiff Manifolds via Differentiable Programming in JAX** ([Publication Link / DOI](#)).
+This repository contains the complete codebase, data subsets, and exact computational environment required to reproduce the results, figures, and tables presented in the manuscript: **Exact FOCE-I Optimization on Stiff Manifolds via Differentiable Programming in JAX** ([https://doi.org/10.1007/s10928-026-10068-1](https://doi.org/10.1007/s10928-026-10068-1)).
 
 ⚠️ **Notice on Scope and Ongoing Development**
 This repository serves as a static snapshot intended *strictly* for reproducing the manuscript's findings. While the methodologies and mathematical architectures (e.g., the Bi-Level IFT Bridge, FOCE-I stabilization) will remain reproducible here and the main repository, the core software is under active development. For the most up-to-date features, API improvements, and ongoing development, please visit the main project repository at: [https://github.com/NiceODE-LLC/NiceODE].
@@ -152,9 +152,9 @@ If you utilize this methodology, architecture, or codebase in your own work, ple
 @article{brady2026differentiable,
   title={Exact FOCE-I Optimization on Stiff Manifolds via Differentiable Programming in JAX},
   author={Brady, Kelley Joseph},
-  journal={Placeholder},
-  year={Placeholder},
-  url={[https://doi.org/](https://doi.org/)...}
+  journal={J Pharmacokinet Pharmacodyn},
+  year={2026},
+  url={[https://doi.org/10.1007/s10928-026-10068-1](https://doi.org/10.1007/s10928-026-10068-1)...}
 }
 ```
 
