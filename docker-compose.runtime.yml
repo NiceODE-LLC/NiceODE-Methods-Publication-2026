@@ -39,10 +39,11 @@ services:
       - mlflow_artifacts:/mlflow/artifacts
     command: >
       sh -c "mlflow server
-      --backend-store-uri postgresql://$$POSTGRES_USER:$$POSTGRES_PASSWORD@$$DB_HOST:$$DB_PORT/$$POSTGRES_DB
+      --backend-store-uri postgresql+psycopg2://$$POSTGRES_USER:$$POSTGRES_PASSWORD@$$DB_HOST:$$DB_PORT/$$POSTGRES_DB
       --default-artifact-root file:/mlflow/artifacts
       --host 0.0.0.0
-      --port 5000"
+      --port 5000
+      --allowed-hosts 'mlflow-server:5000,localhost:*,127.0.0.1:*'"
     restart: unless-stopped
     networks:
       - pk-net
@@ -98,9 +99,14 @@ services:
       - JAX_ENABLE_X64=True
       - R_PROFILE_USER=/workspaces/PK-Analysis/.Rprofile
       - RENV_PROJECT=/workspaces/PK-Analysis
+      - RENV_PATHS_LIBRARY=/home/vscode/.renv/library
+      - RENV_CONFIG_EXTERNAL_LIBRARIES=/home/vscode/R/library
+      - R_BLAS_BACKEND=${R_BLAS_BACKEND:-netlib}
+      - LD_LIBRARY_PATH=/opt/blas/${R_BLAS_BACKEND:-netlib}:/usr/local/nvidia/lib:/usr/local/nvidia/lib64
     volumes:
       - .:/workspaces/PK-Analysis:cached
       - mlflow_artifacts:/mlflow/artifacts
+      - agy_data:/home/vscode/.gemini/antigravity-cli
     tty: true
     stdin_open: true
     restart: unless-stopped
@@ -120,4 +126,6 @@ volumes:
   mlflow_artifacts:
     driver: local
   hf_cache:
+    driver: local
+  agy_data:
     driver: local
