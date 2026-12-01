@@ -3,7 +3,7 @@
 This repository contains the complete codebase, data subsets, and exact computational environment required to reproduce the results, figures, and tables presented in the manuscript: **Exact FOCE-I Optimization on Stiff Manifolds via Differentiable Programming in JAX** ([Publication Link / DOI](#)).
 
 ⚠️ **Notice on Scope and Ongoing Development**
-This repository serves as a static snapshot intended *strictly* for reproducing the manuscript's findings. While the methodologies and mathematical architectures (e.g., the Bi-Level IFT Bridge, FOCE-I stabilization) will remain reproducible here and the main repository, the core software is under active development. For the most up-to-date features, API improvements, and ongoing development, please visit the main project repository at: [Link to Main Project Repo](coming soon).
+This repository serves as a static snapshot intended *strictly* for reproducing the manuscript's findings. While the methodologies and mathematical architectures (e.g., the Bi-Level IFT Bridge, FOCE-I stabilization) will remain reproducible here and the main repository, the core software is under active development. For the most up-to-date features, API improvements, and ongoing development, please visit the main project repository at: [https://github.com/NiceODE-LLC/NiceODE].
 
 ---
 
